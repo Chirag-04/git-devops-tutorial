@@ -1,6 +1,6 @@
 Feature A
 Feature B
-Feature C
-Feature D
-Feature E
 Feature F
+Feature X
+Feature Y
+Feature Z
