@@ -1,6 +1,9 @@
 Feature A
 Feature B
 Feature C
-Feature P
-Feature Q
-Feature R
+Feature D
+Feature X
+Feature Y
+Feature E
+Feature F
+New Feature Added from editor
