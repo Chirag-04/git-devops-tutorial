@@ -4,3 +4,4 @@ Feature C
 Feature D
 Feature X
 Feature Y
+Feature E
