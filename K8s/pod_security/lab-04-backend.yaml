@@ -1,0 +1,63 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: netpol-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          image: python:3.12-alpine
+          command: ["python", "-u", "-c"]
+          args:
+            - |
+              from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+              from threading import Thread, Event
+
+              class Handler(BaseHTTPRequestHandler):
+                  def do_GET(self):
+                      message = f"Backend response on port {self.server.server_port}\n"
+                      self.send_response(200)
+                      self.end_headers()
+                      self.wfile.write(message.encode())
+
+              for port in (8080, 9090):
+                  server = ThreadingHTTPServer(("0.0.0.0", port), Handler)
+                  Thread(target=server.serve_forever, daemon=True).start()
+                  print(f"Listening on port {port}", flush=True)
+
+              Event().wait()
+          ports:
+            - name: application
+              containerPort: 8080
+              protocol: TCP
+            - name: metrics
+              containerPort: 9090
+              protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: netpol-demo
+spec:
+  selector:
+    app: backend
+  ports:
+    - name: application
+      port: 8080
+      targetPort: 8080
+      protocol: TCP
+    - name: metrics
+      port: 9090
+      targetPort: 9090
+      protocol: TCP
