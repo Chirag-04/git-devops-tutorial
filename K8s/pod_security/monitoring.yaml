@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: monitoring-agent
+  namespace: observability
+  labels:
+    app: monitoring-agent
+    role: monitoring
+spec:
+  containers:
+    - name: curl
+      image: curlimages/curl:8.12.1
+      command: ["sleep", "3600"]
